@@ -1,0 +1,2842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>From Opportunity to Viable Venture — Entrepreneurship &amp; Tech Strategy Dossier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Supporting Briefing tints & component tokens */
+      --tag-gold-bg: #f5e6c4;
+      --border-btn-secondary: #c8c4b8;
+      --secondary-tint: #ebf3f5;
+      --positive-bg: #e7f2ed;
+      --error-bg: #fdeceb;
+      --gold-tint: #fef8e6;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.4rem + 3.8vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+      --btn-active-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing signature treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.14;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      max-width: 68ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    .prose {
+      max-width: 66ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .prose strong {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Crisp white bordered figure cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-compact {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .value,
+    .figure-card-compact .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+
+    /* Warm stone callouts */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tag-gold-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-chip-pine {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-chip-slate {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+    .tag-chip-red {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Jump Navigation */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-lg);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      box-shadow: inset 0 -2px 0 var(--secondary);
+    }
+    .toc-link span.num {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-size: 0.75rem;
+    }
+
+    /* Grids */
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.45fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-even {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    .adaptive-2col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    @container (max-width: 460px) {
+      .adaptive-2col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-primary:active {
+      box-shadow: var(--btn-active-shadow);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-btn-secondary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-secondary.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-gold:hover {
+      box-shadow: inset 0 -2px 0 var(--outline);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Selector lists & pills */
+    .selector-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .selector-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .selector-item:hover {
+      background: var(--surface-container);
+    }
+    .selector-item.is-active {
+      background: var(--secondary-tint);
+      box-shadow: inset 3px 0 0 var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Toggle group */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* 7-Stage Stepper */
+    .lifecycle-rail {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .stage-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 76px;
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-body);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .stage-btn:hover {
+      background: var(--surface-container);
+    }
+    .stage-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: inset 0 -3px 0 var(--primary-container);
+    }
+    .stage-btn.is-active .stage-num {
+      color: var(--primary-container);
+    }
+    .stage-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .stage-name {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    /* Lean Canvas 9-Block Grid */
+    .lean-canvas-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    .lc-block {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .lc-span-2row { grid-row: span 2; }
+    .lc-bottom-left { grid-column: 1 / span 2; }
+    .lc-bottom-right { grid-column: 4 / span 2; }
+    .lc-uvp { grid-column: 3; grid-row: 1 / span 2; background: var(--gold-tint); }
+    .lc-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+    }
+    .lc-textarea {
+      width: 100%;
+      min-height: 82px;
+      padding: var(--space-sm);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      resize: vertical;
+    }
+    .lc-span-2row .lc-textarea,
+    .lc-uvp .lc-textarea {
+      min-height: 196px;
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .input-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .num-input, .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-btn-secondary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .select-input {
+      font-family: var(--font-body);
+      padding-right: var(--space-xl);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 36px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Funnel Visual Bars */
+    .funnel-stage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .funnel-bar-track {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      height: 34px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .funnel-bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+      display: flex;
+      align-items: center;
+      padding-left: var(--space-sm);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .funnel-bar-fill.stage-2 { background: var(--data-2); color: var(--on-primary-container); }
+    .funnel-bar-fill.stage-3 { background: var(--data-3); color: var(--on-primary); }
+
+    /* Tables */
+    .data-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    table.dossier-table th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      white-space: nowrap;
+    }
+    table.dossier-table th.num,
+    table.dossier-table td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    table.dossier-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      color: var(--on-surface);
+    }
+    table.dossier-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      min-height: 380px;
+      width: 100%;
+    }
+
+    /* Collapsible details */
+    details.dossier-details {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.dossier-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--secondary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 36px;
+    }
+    details.dossier-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Inline status feedback */
+    .status-note {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--positive);
+      min-height: 1.25rem;
+    }
+    .status-note.is-warning {
+      color: var(--warning);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .split-asymmetric {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .lifecycle-rail {
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      }
+      .lean-canvas-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .lc-span-2row, .lc-bottom-left, .lc-bottom-right, .lc-uvp {
+        grid-column: auto;
+        grid-row: auto;
+      }
+      .lc-span-2row .lc-textarea,
+      .lc-uvp .lc-textarea {
+        min-height: 92px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .figure-card, .aside-box {
+        padding: var(--space-md);
+      }
+      .chart-box {
+        min-height: 300px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- OPENING DOSSIER MASTHEAD -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Venture Dossier</span>
+          <span class="dossier-meta">Entrepreneurship &amp; Tech Strategy · 6 Course Modules</span>
+        </div>
+        <span class="dossier-meta" id="persistence-badge">Session Active</span>
+      </div>
+
+      <h1 class="display-title">From Opportunity to Viable Venture</h1>
+      <p class="standfirst">
+        Most tech startups fail not from a lack of technical skill, but from a lack of market need.
+        This interactive field guide traces how founders turn raw problems into validated products,
+        defensible business models, and self-sustaining unit economics.
+      </p>
+
+      <div class="card-grid-3" style="margin-bottom: var(--space-lg);">
+        <article class="figure-card-compact">
+          <div class="index-num">01 · Core Premise</div>
+          <div class="value" style="font-size: 1.65rem; margin: var(--space-xs) 0;">Problem &gt; Code</div>
+          <p class="prose-muted">
+            Entrepreneurship is a disciplined cycle of identifying unmet needs, marshaling scarce
+            resources, and managing uncertainty—not a single &ldquo;Eureka!&rdquo; moment.
+          </p>
+        </article>
+        <article class="figure-card-compact">
+          <div class="index-num">02 · Company Scale</div>
+          <div class="value" style="font-size: 1.65rem; margin: var(--space-xs) 0;">&lt;10 · &le;250 · &gt;250</div>
+          <p class="prose-muted">
+            Micro-enterprises, SMEs, and Large Enterprises combine human, financial, and
+            technological capital as separate legal entities.
+          </p>
+        </article>
+        <article class="figure-card-compact">
+          <div class="index-num">03 · Venture Arc</div>
+          <div class="value" style="font-size: 1.65rem; margin: var(--space-xs) 0;">7 Lifecycle Stages</div>
+          <p class="prose-muted">
+            From idea recognition and air-mattress feasibility tests to business model design,
+            viral scaling, and exit via IPO, acquisition, or merger.
+          </p>
+        </article>
+      </div>
+
+      <nav class="toc-nav" aria-label="Dossier sections">
+        <a class="toc-link" href="#sec-01"><span class="num">01</span> Firm &amp; Founder</a>
+        <a class="toc-link" href="#sec-02"><span class="num">02</span> Lifecycle &amp; Intrapreneurship</a>
+        <a class="toc-link" href="#sec-03"><span class="num">03</span> Discovery &amp; Lean Canvas</a>
+        <a class="toc-link" href="#sec-04"><span class="num">04</span> Funnel, Plan &amp; Risk</a>
+        <a class="toc-link" href="#sec-05"><span class="num">05</span> SaaS Financial Model</a>
+        <a class="toc-link" href="#sec-06"><span class="num">06</span> Levers &amp; Sources</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 01: THE COMPANY, ENVIRONMENT & FOUNDER -->
+    <section id="sec-01" aria-labelledby="sec-01-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 01</span>
+          <span class="dossier-meta">The Company, Its Environment &amp; The Entrepreneur</span>
+        </div>
+        <span class="dossier-meta">Modules 01–02</span>
+      </div>
+
+      <h2 class="section-title" id="sec-01-title">
+        Tech companies win on intangible assets—and founders who operate as architect, catalyst, and engine
+      </h2>
+      <p class="standfirst">
+        A firm combines human, capital, and technological resources in an organized structure, but in software
+        and internet markets, proprietary algorithms, engineering talent, and culture outweigh physical plants.
+      </p>
+
+      <div class="split-even" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card card-wrapper">
+          <div class="index-num" style="margin-bottom: var(--space-xs);">Internal Environment Anatomy</div>
+          <h3 class="subhead">Tangible vs. Intangible Tech Resources</h3>
+          <p class="prose-muted" style="margin-bottom: var(--space-md);">
+            Strategic frameworks such as <strong>VRIO</strong> test whether a firm&rsquo;s internal capabilities
+            deliver a sustainable competitive advantage, while <strong>PESTEL</strong> and <strong>Porter&rsquo;s Five Forces</strong>
+            map external industry pressures.
+          </p>
+          <div class="adaptive-2col">
+            <div class="aside-box" style="padding: var(--space-md);">
+              <span class="tag-chip tag-chip-slate" style="margin-bottom: var(--space-xs);">Tangible</span>
+              <ul style="margin: var(--space-xs) 0 0; padding-left: 1.15rem; font-size: 0.9rem;">
+                <li><strong>Physical:</strong> Data centers, offices, hardware infrastructure.</li>
+                <li><strong>Financial:</strong> Cash reserves, stock valuation, credit access.</li>
+              </ul>
+            </div>
+            <div class="aside-box" style="padding: var(--space-md); background: var(--secondary-tint);">
+              <span class="tag-chip tag-chip-pine" style="margin-bottom: var(--space-xs);">Intangible (Often Critical)</span>
+              <ul style="margin: var(--space-xs) 0 0; padding-left: 1.15rem; font-size: 0.9rem;">
+                <li><strong>Human:</strong> Software engineers, data scientists.</li>
+                <li><strong>Intellectual:</strong> Patents (Google PageRank), proprietary code.</li>
+                <li><strong>Cultural:</strong> Design-led innovation (Apple), brand trust.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="index-num" style="margin-bottom: var(--space-xs);">Entrepreneurial Value &amp; Goals</div>
+          <h3 class="subhead">Why Ventures Exist Beyond Profit</h3>
+          <p class="prose-muted" style="margin-bottom: var(--space-md);">
+            Entrepreneurship creates value across four dimensions—economic, social, consumer, and personal—while
+            actively calculating and managing uncertainty.
+          </p>
+          <div class="selector-stack" style="gap: var(--space-sm);">
+            <div style="border-left: 3px solid var(--data-1); padding-left: var(--space-md);">
+              <strong>Economic Goals:</strong> Profit generation for financial sustainability, wealth creation via capital gains, and market creation or disruption.
+            </div>
+            <div style="border-left: 3px solid var(--data-2); padding-left: var(--space-md);">
+              <strong>Strategic &amp; Operational Goals:</strong> Growth and scalability in revenue and market share, long-term competitive sustainability, and innovation leadership.
+            </div>
+            <div style="border-left: 3px solid var(--data-3); padding-left: var(--space-md);">
+              <strong>Macro &amp; Social Impact:</strong> Stimulating economic development and competition, or solving social and environmental issues through social entrepreneurship.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 1: ENTREPRENEUR ARCHETYPES & TECH CASE STUDIES -->
+      <div class="figure-card" style="margin-bottom: var(--space-md);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="dossier-bar-left">
+            <span class="index-num">Interactive Explorer 01</span>
+            <span class="dossier-meta">Select a Founder Archetype or Tech Case Study</span>
+          </div>
+          <div class="pill-row" style="margin-bottom: 0;">
+            <button type="button" class="btn btn-secondary is-active" id="tab-archetypes" onclick="switchFounderTab('archetypes')">6 Entrepreneur Types</button>
+            <button type="button" class="btn btn-secondary" id="tab-cases" onclick="switchFounderTab('cases')">Tech Founder Cases</button>
+          </div>
+        </div>
+
+        <div class="split-asymmetric">
+          <div class="selector-stack" id="founder-selector-list" role="listbox" aria-label="Founder profiles"></div>
+          <div class="aside-box" id="founder-detail-panel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: 7-STAGE VENTURE LIFECYCLE & INTRAPRENEURSHIP -->
+    <section id="sec-02" aria-labelledby="sec-02-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 02</span>
+          <span class="dossier-meta">The Venture Lifecycle &amp; Corporate Intrapreneurship</span>
+        </div>
+        <span class="dossier-meta">Modules 01, 02 &amp; 04</span>
+      </div>
+
+      <h2 class="section-title" id="sec-02-title">
+        Every venture moves from idea to harvest—whether built from scratch or driven inside a corporation
+      </h2>
+      <p class="standfirst">
+        Though rarely strictly linear, scalable ventures advance through seven recognizable stages,
+        while corporate intrapreneurs mirror that discipline inside existing organizations.
+      </p>
+
+      <!-- INTERACTIVE 2A: 7-STAGE VENTURE LIFECYCLE STEPPER -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="dossier-bar-left">
+            <span class="index-num">Interactive Timeline 02</span>
+            <span class="dossier-meta">Click any stage to inspect its mechanics &amp; tech example</span>
+          </div>
+          <div class="pill-row" style="margin-bottom: 0;">
+            <button type="button" class="btn btn-secondary" id="btn-prev-stage" onclick="stepLifecycle(-1)">Previous</button>
+            <button type="button" class="btn btn-primary" id="btn-next-stage" onclick="stepLifecycle(1)">Next Stage</button>
+          </div>
+        </div>
+
+        <div class="lifecycle-rail" id="lifecycle-rail" role="tablist" aria-label="Venture Lifecycle Stages"></div>
+        <div class="aside-box" id="lifecycle-detail" aria-live="polite"></div>
+      </div>
+
+      <!-- PARALLEL TRACK: BUSINESS CREATION PATH VS INTRAPRENEURSHIP -->
+      <div class="split-even">
+        <div class="figure-card">
+          <div class="index-num" style="margin-bottom: var(--space-xs);">Independent Track · 4-Step Intrapreneur Cycle</div>
+          <h3 class="subhead">Driving Change from Within: The Intrapreneur</h3>
+          <p class="prose-muted" style="margin-bottom: var(--space-md);">
+            You do not need a C-title or founder equity to innovate. Intrapreneurs master doing more with less,
+            build alliances across informal org charts, and de-risk initiatives through small pilots.
+          </p>
+          <div class="pill-row" id="intra-step-pills"></div>
+          <div class="aside-box" id="intra-step-detail" style="margin-bottom: var(--space-md);"></div>
+          <div class="index-num" style="margin-bottom: var(--space-xs);">5 Intrapreneurial Mindset Traits</div>
+          <ul style="margin: 0; padding-left: 1.15rem; font-size: 0.9rem; color: var(--on-surface-variant);">
+            <li><strong>Resourcefulness Over Resources:</strong> Bootstrap pilots without formal budgets.</li>
+            <li><strong>Bias for Action:</strong> Launch a &ldquo;good enough&rdquo; pilot and learn by doing.</li>
+            <li><strong>Politically Savvy:</strong> Map decision-makers and build executive coalitions.</li>
+            <li><strong>Embrace of Calculated Risk:</strong> Ask for forgiveness, not permission.</li>
+            <li><strong>Customer-Obsessed:</strong> Anchor every experiment on internal or external user pain.</li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <div class="index-num" style="margin-bottom: var(--space-xs);">Startup Track · De-Risking Sequence</div>
+          <h3 class="subhead">The Structured Business Creation Path</h3>
+          <p class="prose-muted" style="margin-bottom: var(--space-md);">
+            Business creation is not a single event—it is a structured sequence of de-risking an idea
+            before committing heavy capital to legal formation and scaling.
+          </p>
+          <div class="selector-stack" style="gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div style="display: flex; align-items: center; gap: var(--space-md); padding: var(--space-sm) var(--space-md); background: var(--surface-container); border-radius: var(--rounded);">
+              <span class="index-num">01</span>
+              <span><strong>Idea &rarr; Validation:</strong> Prove Problem/Solution Fit with early adopters first.</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: var(--space-md); padding: var(--space-sm) var(--space-md); background: var(--surface-container); border-radius: var(--rounded);">
+              <span class="index-num">02</span>
+              <span><strong>Planning &rarr; Legal Formation:</strong> Translate Lean Canvas into a living Business Plan and compliant entity.</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: var(--space-md); padding: var(--space-sm) var(--space-md); background: var(--surface-container); border-radius: var(--rounded);">
+              <span class="index-num">03</span>
+              <span><strong>Launch &rarr; Growth:</strong> Execute acquisition loops, monitor burn rate, and pivot on data.</span>
+            </div>
+          </div>
+
+          <details class="dossier-details">
+            <summary>
+              <span>How to Mobilize Capital &amp; Build Your Coalition</span>
+              <span class="index-num">Expand +</span>
+            </summary>
+            <div style="padding-top: var(--space-sm); font-size: 0.92rem;">
+              <p style="margin: 0 0 var(--space-sm);">
+                <strong>Resource Mobilization (Stage 4):</strong> Combine <em>Financial Capital</em> (personal savings,
+                friends &amp; family, angel investors, venture capital, loans), <em>Human Capital</em> (complementary
+                co-founders and early hires), and <em>Physical Capital</em> (cloud stack, equipment, workspace).
+              </p>
+              <p style="margin: 0;">
+                <strong>Intrapreneur Action Rule:</strong> Start small on a low-risk, high-impact project,
+                recruit a mentor and executive sponsor, frame pitches in ROI or cost savings, manage upward
+                proactively, and celebrate failed experiments that save the company money.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: MARKET RESEARCH, OPPORTUNITY SPECTRUM & LEAN CANVAS -->
+    <section id="sec-03" aria-labelledby="sec-03-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 03</span>
+          <span class="dossier-meta">Market Research, Opportunity Evaluation &amp; Lean Canvas</span>
+        </div>
+        <span class="dossier-meta">Modules 03–04</span>
+      </div>
+
+      <h2 class="section-title" id="sec-03-title">
+        Invention creates something new; innovation creates value by testing real customer pain before scaling
+      </h2>
+      <p class="standfirst">
+        Market research is the system design for your business: understanding the &ldquo;why&rdquo; before the &ldquo;how&rdquo;
+        by combining secondary industry data with primary field interviews.
+      </p>
+
+      <div class="card-grid-3" style="margin-bottom: var(--space-lg);">
+        <article class="figure-card-compact">
+          <div class="index-num">Invention vs. Innovation</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">3 Ways Ideas Create Value</h3>
+          <p class="prose-muted">
+            An <strong>invention</strong> creates something novel (like the transistor). <strong>Innovation</strong>
+            captures value through a new <em>Product</em> (iPhone), a better <em>Process</em> (Agile, DevOps),
+            or a new <em>Business Model</em> (AWS, SaaS).
+          </p>
+        </article>
+        <article class="figure-card-compact">
+          <div class="index-num">The Mom Test Rule</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Ask About Past Behavior</h3>
+          <p class="prose-muted">
+            Never ask &ldquo;Do you like my idea?&rdquo; Get out of the building and ask:
+            <em>&ldquo;Tell me about the last time you faced this problem. What did you do about it?&rdquo;</em>
+          </p>
+        </article>
+        <article class="figure-card-compact">
+          <div class="index-num">Validation MVPs</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Concierge vs. Wizard of Oz</h3>
+          <p class="prose-muted">
+            Complete a learning loop before heavy engineering: manually deliver the service
+            (<strong>Concierge MVP</strong>) or simulate backend automation behind a simple UI (<strong>Wizard of Oz MVP</strong>).
+          </p>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE 3A: OPPORTUNITY SPECTRUM & 4-FILTER SCORECARD -->
+      <div class="split-even" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card">
+          <div class="index-num" style="margin-bottom: var(--space-xs);">Interactive Spectrum 03A</div>
+          <h3 class="subhead">The Opportunity Spectrum &amp; Tech Triggers</h3>
+          <p class="prose-muted" style="margin-bottom: var(--space-md);">
+            Technological shifts—such as AI/ML, Blockchain, 5G, and Quantum Computing—unlock different
+            classes of opportunity. Select a tier to compare risk and market creation.
+          </p>
+          <div class="pill-row" id="opp-spectrum-pills"></div>
+          <div class="aside-box" id="opp-spectrum-detail" aria-live="polite"></div>
+        </div>
+
+        <div class="figure-card">
+          <div class="index-num" style="margin-bottom: var(--space-xs);">Interactive Diagnostic 03B</div>
+          <h3 class="subhead">4-Filter Opportunity &amp; Feedback Loop Check</h3>
+          <p class="prose-muted" style="margin-bottom: var(--space-md);">
+            Score a startup idea across the four first-pass filters to test Problem/Solution Fit and
+            decide whether to <strong>Persevere</strong> or <strong>Pivot</strong>.
+          </p>
+          <div class="card-wrapper">
+            <div class="adaptive-2col" style="margin-bottom: var(--space-md);">
+              <div class="field-group">
+                <label class="field-label" for="filter-value">Value (Painful problem?) · <span id="val-score-label">4</span>/5</label>
+                <input type="range" id="filter-value" min="1" max="5" step="1" value="4" oninput="updateOpportunityScore()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="filter-usability">Usability (Simple solution?) · <span id="use-score-label">4</span>/5</label>
+                <input type="range" id="filter-usability" min="1" max="5" step="1" value="4" oninput="updateOpportunityScore()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="filter-feasibility">Feasibility (Tech skills?) · <span id="fea-score-label">5</span>/5</label>
+                <input type="range" id="filter-feasibility" min="1" max="5" step="1" value="5" oninput="updateOpportunityScore()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="filter-viability">Viability (Business model?) · <span id="via-score-label">3</span>/5</label>
+                <input type="range" id="filter-viability" min="1" max="5" step="1" value="3" oninput="updateOpportunityScore()">
+              </div>
+            </div>
+          </div>
+          <div class="aside-box" id="opp-verdict-box" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 3B: 9-BLOCK LEAN CANVAS & REVENUE MODEL SWITCHER -->
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="dossier-bar-left">
+            <span class="index-num">Interactive Blueprint 03C</span>
+            <span class="dossier-meta">The 9-Block Lean Canvas &amp; 5 Revenue Models</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm);">
+            <span class="status-note" id="canvas-save-status">Saved to session</span>
+            <button type="button" class="btn btn-secondary" id="btn-reset-canvas" onclick="resetLeanCanvas(this)">Reset Canvas</button>
+          </div>
+        </div>
+
+        <p class="prose-muted" style="margin-bottom: var(--space-md);">
+          Load one of the five revenue models from Module 4 to see how monetization reshapes metrics, channels,
+          and cost structures—or edit any block directly to draft your own 1-page tech blueprint.
+        </p>
+
+        <div class="pill-row" id="revenue-preset-pills"></div>
+
+        <div class="lean-canvas-grid" id="lean-canvas-grid">
+          <div class="lc-block lc-span-2row">
+            <label class="lc-label" for="lc-problem">1. Problem <span>Top 3 pains</span></label>
+            <textarea class="lc-textarea" id="lc-problem" oninput="onLeanCanvasInput()"></textarea>
+          </div>
+          <div class="lc-block">
+            <label class="lc-label" for="lc-solution">2. Solution <span>Top 3 features</span></label>
+            <textarea class="lc-textarea" id="lc-solution" oninput="onLeanCanvasInput()"></textarea>
+          </div>
+          <div class="lc-block lc-uvp">
+            <label class="lc-label" for="lc-uvp">4. Unique Value Prop <span>Single clear message</span></label>
+            <textarea class="lc-textarea" id="lc-uvp" oninput="onLeanCanvasInput()"></textarea>
+          </div>
+          <div class="lc-block">
+            <label class="lc-label" for="lc-unfair">5. Unfair Advantage <span>Hard to copy</span></label>
+            <textarea class="lc-textarea" id="lc-unfair" oninput="onLeanCanvasInput()"></textarea>
+          </div>
+          <div class="lc-block lc-span-2row">
+            <label class="lc-label" for="lc-segments">6. Customer Segments <span>Target &amp; early adopters</span></label>
+            <textarea class="lc-textarea" id="lc-segments" oninput="onLeanCanvasInput()"></textarea>
+          </div>
+          <div class="lc-block">
+            <label class="lc-label" for="lc-metrics">3. Key Metrics <span>Success signals</span></label>
+            <textarea class="lc-textarea" id="lc-metrics" oninput="onLeanCanvasInput()"></textarea>
+          </div>
+          <div class="lc-block">
+            <label class="lc-label" for="lc-channels">7. Channels <span>Path to users</span></label>
+            <textarea class="lc-textarea" id="lc-channels" oninput="onLeanCanvasInput()"></textarea>
+          </div>
+          <div class="lc-block lc-bottom-left">
+            <label class="lc-label" for="lc-costs">8. Cost Structure <span>Burn rate &amp; fixed/variable drivers</span></label>
+            <textarea class="lc-textarea" id="lc-costs" oninput="onLeanCanvasInput()"></textarea>
+          </div>
+          <div class="lc-block lc-bottom-right">
+            <label class="lc-label" for="lc-revenue">9. Revenue Streams <span>Pricing model</span></label>
+            <textarea class="lc-textarea" id="lc-revenue" oninput="onLeanCanvasInput()"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: BUSINESS PLAN, MARKETING FUNNEL & RISK MATRIX -->
+    <section id="sec-04" aria-labelledby="sec-04-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 04</span>
+          <span class="dossier-meta">The Business Plan, Marketing Funnel &amp; Risk Analysis</span>
+        </div>
+        <span class="dossier-meta">Modules 05–06</span>
+      </div>
+
+      <h2 class="section-title" id="sec-04-title">
+        A business plan is your company&rsquo;s operating system—integrating market size, funnel math, and risk mitigation
+      </h2>
+      <p class="standfirst">
+        Far from a static 40-page document written once for a bank, a living business plan aligns product,
+        marketing, operations, and management around realistic market boundaries and measurable conversion funnels.
+      </p>
+
+      <!-- TAM / SAM / SOM & 4Ps + OPERATIONS -->
+      <div class="card-grid-3" style="margin-bottom: var(--space-lg);">
+        <article class="figure-card-compact">
+          <div class="index-num">Market Sizing</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">TAM &rarr; SAM &rarr; SOM</h3>
+          <p class="prose-muted">
+            Prove opportunity scale by narrowing from <strong>Total Addressable Market (TAM)</strong> to your
+            <strong>Serviceable Available Market (SAM)</strong> and near-term <strong>Serviceable Obtainable Market (SOM)</strong>,
+            backed by a competitive grid.
+          </p>
+        </article>
+        <article class="figure-card-compact">
+          <div class="index-num">Marketing &amp; Sales</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">4 Ps &amp; Sales Pipeline</h3>
+          <p class="prose-muted">
+            Lock decisions on <strong>Product, Price, Place, Promotion</strong> and define the concrete sales path
+            (such as <em>Free Trial &rarr; Demo &rarr; Close</em>) that feeds the revenue forecast.
+          </p>
+        </article>
+        <article class="figure-card-compact">
+          <div class="index-num">Operations &amp; Team</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Day-to-Day Execution</h3>
+          <p class="prose-muted">
+            Document core activities (software development, support, fulfillment), tech stack, founder bios,
+            organizational chart, and explicit plans to fill team skill gaps.
+          </p>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE 4A: MARKETING FUNNEL & 1-PAGE MARKETING PLAN -->
+      <div class="split-even" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card">
+          <div class="index-num" style="margin-bottom: var(--space-xs);">Interactive Funnel 04A</div>
+          <h3 class="subhead">3-Stage Marketing Funnel &amp; CAC Estimator</h3>
+          <p class="prose-muted" style="margin-bottom: var(--space-md);">
+            Track how top-of-funnel traffic flows through <strong>Awareness</strong>, <strong>Consideration</strong>,
+            and <strong>Decision</strong> (measured in tools like Google Analytics). Adjust conversion rates to see impact on CAC.
+          </p>
+
+          <div class="card-wrapper" style="margin-bottom: var(--space-md);">
+            <div class="adaptive-2col">
+              <div class="field-group">
+                <label class="field-label" for="funnel-visitors">Monthly Visitors (Awareness)</label>
+                <input type="number" class="num-input" id="funnel-visitors" min="500" max="100000" step="500" value="10000" oninput="updateFunnel()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="funnel-budget">Marketing Budget ($/mo)</label>
+                <input type="number" class="num-input" id="funnel-budget" min="200" max="20000" step="100" value="2000" oninput="updateFunnel()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="funnel-lead-rate">Visitor &rarr; Lead Rate (%) · <span id="lead-rate-val">4.0</span>%</label>
+                <input type="range" id="funnel-lead-rate" min="0.5" max="15" step="0.5" value="4" oninput="updateFunnel()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="funnel-close-rate">Lead &rarr; Customer Rate (%) · <span id="close-rate-val">10.0</span>%</label>
+                <input type="range" id="funnel-close-rate" min="1" max="30" step="0.5" value="10" oninput="updateFunnel()">
+              </div>
+            </div>
+          </div>
+
+          <div id="funnel-bars-container">
+            <div class="funnel-stage">
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                <strong>1. Awareness (Visitors &amp; Impressions)</strong>
+                <span class="index-num" id="funnel-out-visitors">10,000 visitors</span>
+              </div>
+              <div class="funnel-bar-track">
+                <div class="funnel-bar-fill" id="funnel-bar-1" style="width: 100%;">100%</div>
+              </div>
+            </div>
+            <div class="funnel-stage">
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                <strong>2. Consideration (Leads &amp; Email Sign-ups)</strong>
+                <span class="index-num" id="funnel-out-leads">400 leads</span>
+              </div>
+              <div class="funnel-bar-track">
+                <div class="funnel-bar-fill stage-2" id="funnel-bar-2" style="width: 24%;">4.0%</div>
+              </div>
+            </div>
+            <div class="funnel-stage">
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                <strong>3. Decision (New Paying Customers)</strong>
+                <span class="index-num" id="funnel-out-customers">40 customers</span>
+              </div>
+              <div class="funnel-bar-track">
+                <div class="funnel-bar-fill stage-3" id="funnel-bar-3" style="width: 10%;">0.4%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="aside-box" id="funnel-summary-metrics" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md);">
+            <div>
+              <div class="index-num">Est. Cost Per Lead</div>
+              <div class="value" id="funnel-cpl" style="font-family: var(--font-headline); font-size: 1.5rem;">$5.00</div>
+            </div>
+            <div>
+              <div class="index-num">Customer Acquisition Cost (CAC)</div>
+              <div class="value" id="funnel-cac" style="font-family: var(--font-headline); font-size: 1.5rem;">$50.00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE 4B: RISK REGISTER & 1-PAGE MARKETING PLAN -->
+        <div class="figure-card">
+          <div class="index-num" style="margin-bottom: var(--space-xs);">Interactive Risk Matrix 04B</div>
+          <h3 class="subhead">&ldquo;What If&rdquo; Risk Analysis Register</h3>
+          <p class="prose-muted" style="margin-bottom: var(--space-md);">
+            Credible leaders anticipate what can break. Inspect the course&rsquo;s core venture risks by
+            Probability, Impact, and Mitigation Strategy—or add your own scenario.
+          </p>
+
+          <div class="data-table-wrap" style="margin-bottom: var(--space-md);">
+            <table class="dossier-table" aria-label="Venture Risk Register">
+              <thead>
+                <tr>
+                  <th>Risk Event</th>
+                  <th>Prob.</th>
+                  <th>Impact</th>
+                  <th>Mitigation Strategy</th>
+                </tr>
+              </thead>
+              <tbody id="risk-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="aside-box" style="padding: var(--space-md);">
+            <div class="index-num" style="margin-bottom: var(--space-sm);">Add Scenario to Risk Register</div>
+            <div style="display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-sm); margin-bottom: var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="risk-title-input">Risk Event</label>
+                <input type="text" class="text-input" id="risk-title-input" placeholder="e.g., Cloud API pricing doubles">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="risk-prob-input">Probability</label>
+                <select class="select-input" id="risk-prob-input">
+                  <option value="High">High</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="risk-impact-input">Impact</label>
+                <select class="select-input" id="risk-impact-input">
+                  <option value="High" selected>High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm); align-items: end;">
+              <div class="field-group">
+                <label class="field-label" for="risk-mit-input">Mitigation Strategy</label>
+                <input type="text" class="text-input" id="risk-mit-input" placeholder="e.g., Multi-cloud abstraction &amp; annual reserved credits">
+              </div>
+              <button type="button" class="btn btn-primary" onclick="addRiskRow()">Add Risk</button>
+            </div>
+            <div class="status-note" id="risk-form-msg" style="margin-top: var(--space-xs);"></div>
+          </div>
+        </div>
+      </div>
+
+      <details class="dossier-details">
+        <summary>
+          <span>Reference: The 6-Element 1-Page Marketing Plan Checklist</span>
+          <span class="index-num">Expand +</span>
+        </summary>
+        <div class="card-grid-3" style="padding-top: var(--space-md);">
+          <div><strong>1. Business Goal:</strong> Specific outcome (e.g., &ldquo;Acquire 100 new customers&rdquo;).</div>
+          <div><strong>2. Target Audience:</strong> Specific buyer persona and pain points.</div>
+          <div><strong>3. Key Message:</strong> Your Unique Value Proposition (UVP).</div>
+          <div><strong>4. Channels &amp; Tactics:</strong> Concrete cadence (e.g., 2 SEO blog posts/week).</div>
+          <div><strong>5. Budget:</strong> Allocated monthly acquisition spend.</div>
+          <div><strong>6. Measurement:</strong> Track sign-ups and conversions per channel.</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 05: FINANCIAL ANALYSIS & SAAS SIMULATOR -->
+    <section id="sec-05" aria-labelledby="sec-05-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 05</span>
+          <span class="dossier-meta">Financial Analysis · 3-Tab SaaS Model Simulator</span>
+        </div>
+        <span class="dossier-meta">Module 06</span>
+      </div>
+
+      <h2 class="section-title" id="sec-05-title">
+        Financial modeling translates assumptions into burn rate, cash runway, and LTV/CAC viability
+      </h2>
+      <p class="standfirst">
+        Every financial model follows three linked layers: <em>Inputs &amp; Assumptions</em>,
+        <em>Calculations &amp; Outputs</em> (Sales Forecast, Monthly P&amp;L, Cash Flow), and the
+        <em>Summary Dashboard</em>. Stress-test the SaaS startup snapshot from Module 6 below.
+      </p>
+
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="dossier-bar-left">
+            <span class="index-num">Interactive Model 05</span>
+            <span class="dossier-meta">Tab 1: Inputs &amp; Assumptions &rarr; Tab 3: Live Dashboard</span>
+          </div>
+          <div class="pill-row" style="margin-bottom: 0;">
+            <button type="button" class="btn btn-secondary is-active" id="preset-baseline" onclick="applyFinancialPreset('baseline')">Course Baseline (20% MoM)</button>
+            <button type="button" class="btn btn-secondary" id="preset-viral" onclick="applyFinancialPreset('viral')">Viral Referral (30% MoM)</button>
+            <button type="button" class="btn btn-secondary" id="preset-stress" onclick="applyFinancialPreset('stress')">Rising CAC Stress Test</button>
+          </div>
+        </div>
+
+        <!-- TAB 1: INPUTS & ASSUMPTIONS -->
+        <div class="aside-box" style="margin-bottom: var(--space-lg);">
+          <div class="index-num" style="margin-bottom: var(--space-sm);">Tab 1 · Model Inputs &amp; Operating Assumptions</div>
+          <div class="card-grid-3">
+            <div class="field-group">
+              <label class="field-label" for="num-start-cust">Month-1 Customers (Course: 10)</label>
+              <div class="input-pair">
+                <input type="range" id="slider-start-cust" min="2" max="50" step="1" value="10" oninput="syncStartCustFromSlider(this.value)">
+                <input type="number" class="num-input" id="num-start-cust" min="2" max="50" step="1" value="10" oninput="syncStartCustFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="num-growth">Monthly Growth % (Course: 20%)</label>
+              <div class="input-pair">
+                <input type="range" id="slider-growth" min="0" max="45" step="1" value="20" oninput="syncGrowthFromSlider(this.value)">
+                <input type="number" class="num-input" id="num-growth" min="0" max="45" step="1" value="20" oninput="syncGrowthFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="num-price">Monthly Subscription $ (Course: $50)</label>
+              <div class="input-pair">
+                <input type="range" id="slider-price" min="10" max="250" step="5" value="50" oninput="syncPriceFromSlider(this.value)">
+                <input type="number" class="num-input" id="num-price" min="10" max="250" step="5" value="50" oninput="syncPriceFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="num-mktg">Marketing Budget $/mo (Course: $2,000)</label>
+              <div class="input-pair">
+                <input type="range" id="slider-mktg" min="500" max="10000" step="250" value="2000" oninput="syncMktgFromSlider(this.value)">
+                <input type="number" class="num-input" id="num-mktg" min="500" max="10000" step="250" value="2000" oninput="syncMktgFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="num-fixed">Fixed Ops &amp; Payroll $/mo (Model Param)</label>
+              <div class="input-pair">
+                <input type="range" id="slider-fixed" min="1000" max="15000" step="250" value="4500" oninput="syncFixedFromSlider(this.value)">
+                <input type="number" class="num-input" id="num-fixed" min="1000" max="15000" step="250" value="4500" oninput="syncFixedFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="num-cash">Starting Cash Reserve $ (Model Param)</label>
+              <div class="input-pair">
+                <input type="range" id="slider-cash" min="10000" max="150000" step="2500" value="45000" oninput="syncCashFromSlider(this.value)">
+                <input type="number" class="num-input" id="num-cash" min="10000" max="150000" step="2500" value="45000" oninput="syncCashFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+          <p class="prose-muted" style="margin-top: var(--space-sm); font-size: 0.85rem;">
+            *Model calibration: Applies net monthly customer growth directly to active subscribers (matching Module 6&rsquo;s baseline),
+            alongside an 85% SaaS gross margin and 4% monthly churn benchmark for LTV/CAC unit economics.
+          </p>
+        </div>
+
+        <!-- TAB 3: KPI SUMMARY -->
+        <div class="kpi-grid" style="margin-bottom: var(--space-lg);">
+          <div class="figure-card-compact">
+            <div class="index-num">Month-12 MRR</div>
+            <div class="value" id="kpi-mrr" style="font-size: 1.85rem; margin: var(--space-xs) 0;">$3,715</div>
+            <div class="prose-muted" id="kpi-cust-note" style="font-size: 0.85rem;">74 active customers</div>
+          </div>
+          <div class="figure-card-compact">
+            <div class="index-num">Monthly Break-Even</div>
+            <div class="value" id="kpi-breakeven" style="font-size: 1.85rem; margin: var(--space-xs) 0;">Not yet</div>
+            <div class="prose-muted" id="kpi-burn-note" style="font-size: 0.85rem;">M12 Net Burn: -$3,342</div>
+          </div>
+          <div class="figure-card-compact">
+            <div class="index-num">Month-12 Cash Balance</div>
+            <div class="value" id="kpi-cash" style="font-size: 1.85rem; margin: var(--space-xs) 0;">$2,050</div>
+            <div class="prose-muted" id="kpi-runway-note" style="font-size: 0.85rem;">Cash runway status</div>
+          </div>
+          <div class="figure-card-compact">
+            <div class="index-num">LTV / CAC Ratio</div>
+            <div class="value" id="kpi-ltvcac" style="font-size: 1.85rem; margin: var(--space-xs) 0;">4.6x</div>
+            <div class="prose-muted" id="kpi-ltvcac-note" style="font-size: 0.85rem;">Target &ge; 3.0x viable</div>
+          </div>
+        </div>
+
+        <!-- CHART.JS CANVAS -->
+        <div class="figure-card-compact" style="margin-bottom: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <h3 class="subhead" style="margin: 0;">12-Month Revenue, Operating Burn &amp; Cash Balance Trajectory</h3>
+            <span class="index-num">Source: Module 6 SaaS Model Architecture</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="saasFinancialChart" aria-label="12-Month SaaS Financial Projection Chart"></canvas>
+          </div>
+        </div>
+
+        <!-- TAB 2: CALCULATIONS & OUTPUTS SCHEDULE -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <button type="button" class="btn btn-secondary" id="btn-toggle-schedule" onclick="toggleScheduleTable()">Show Tab 2: 12-Month P&amp;L &amp; Cash Flow Table</button>
+          <button type="button" class="btn btn-gold" onclick="exportFinancialCsv()">
+            <i data-lucide="download" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+            Export Model CSV
+          </button>
+        </div>
+
+        <div id="schedule-table-wrap" class="data-table-wrap" style="display: none;">
+          <table class="dossier-table" aria-label="12-Month P and L and Cash Flow Schedule">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th class="num">Active Cust.</th>
+                <th class="num">MRR</th>
+                <th class="num">Gross Profit (85%)</th>
+                <th class="num">Mktg + Fixed</th>
+                <th class="num">Net Burn / Profit</th>
+                <th class="num">Cash Balance</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: CLOSING SYNTHESIS & SOURCES -->
+    <footer id="sec-06">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 06</span>
+          <span class="dossier-meta">Success Levers, Tooling &amp; Source Notes</span>
+        </div>
+        <span class="dossier-meta">Course Synthesis</span>
+      </div>
+
+      <div class="aside-box">
+        <div class="split-even">
+          <div>
+            <div class="index-num" style="margin-bottom: var(--space-xs);">5 Key Success Levers in Business Creation</div>
+            <h2 class="subhead">Execution Turns Strategy into Survival</h2>
+            <ol style="margin: var(--space-sm) 0 var(--space-md); padding-left: 1.25rem; font-size: 0.95rem;">
+              <li><strong>Team:</strong> A balanced team with complementary skills beats an isolated idea.</li>
+              <li><strong>Execution:</strong> Ideas hold zero value without disciplined execution.</li>
+              <li><strong>Customer Focus:</strong> Obsess over customer pain points, not competitor noise.</li>
+              <li><strong>Adaptability:</strong> Be ready to pivot your business model when evidence demands it.</li>
+              <li><strong>Financial Prudence:</strong> Monitor burn rate and unit economics continuously.</li>
+            </ol>
+            <p class="prose-muted">
+              <strong>Recommended Planning Stack:</strong> Business Plan software (LivePlan, Bizplan) paired with
+              spreadsheet financial modeling (Excel or Google Sheets) and funnel analytics (Google Analytics).
+            </p>
+          </div>
+
+          <div>
+            <div class="index-num" style="margin-bottom: var(--space-xs);">Recommended Reading &amp; Course Attribution</div>
+            <h2 class="subhead">Foundational Texts &amp; Source Materials</h2>
+            <ul style="margin: var(--space-sm) 0 var(--space-md); padding-left: 1.25rem; font-size: 0.95rem;">
+              <li><em>The Lean Startup</em> — Eric Ries (Build-Measure-Learn &amp; MVP experimentation)</li>
+              <li><em>The Mom Test</em> — Rob Fitzpatrick (Unbiased customer discovery interviews)</li>
+              <li><em>Good to Great</em> — Jim Collins (Sustained operational excellence)</li>
+              <li><em>The Innovator&rsquo;s Dilemma</em> — Clayton Christensen (Disruptive innovation dynamics)</li>
+            </ul>
+            <p class="prose-muted">
+              <strong>Source Materials:</strong> Synthesized from the six Entrepreneurship course modules by
+              Dr. Adel Moussaoui: <em>1. The Company, Definition, Purpose, and Classification</em>;
+              <em>2. The Company, Its Environment, and The Entrepreneur</em>;
+              <em>3. Market Research and Opportunity Discovery</em>;
+              <em>4. Intrapreneurship and Business Creation</em>;
+              <em>5. Modern Marketing</em>; and
+              <em>6. Business Plan and Financial Analysis</em>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       DATA MODELS (all strings in backtick template literals)
+       ============================================================ */
+    const founderArchetypes = [
+      {
+        id: `scalable`,
+        title: `The Scalable Startup Entrepreneur`,
+        tag: `High Growth · Tech`,
+        role: `Architect of High-Growth Ventures`,
+        summary: `Aims to build a large, often technology-based enterprise capable of rapid revenue and market-share expansion.`,
+        traits: `Vision & Passion, High Tolerance for Ambiguity, Strategic Thinking, Financial Literacy (burn rate, unit economics, VC term sheets).`,
+        capital: `Typically raises angel or venture capital to fund MVP development and aggressive scaling.`,
+        example: `Tech startups building cloud software, AI platforms, or global marketplaces.`
+      },
+      {
+        id: `innovative`,
+        title: `The Innovative Entrepreneur`,
+        tag: `Industry Disruptor`,
+        role: `Catalyst of Market Transformation`,
+        summary: `Creates groundbreaking products or business models that create entirely new markets or disrupt entrenched incumbents.`,
+        traits: `Innovation & Creativity, Challenging the Status Quo, Resilience & Grit, Strong Vision.`,
+        capital: `Relies heavily on intangible intellectual resources—patents, proprietary code, and design culture.`,
+        example: `Steve Jobs (Apple), Elon Musk (SpaceX), Reed Hastings (Netflix).`
+      },
+      {
+        id: `intrapreneur`,
+        title: `The Intrapreneur (Corporate)`,
+        tag: `Internal Change Agent`,
+        role: `Engine of Corporate Renewal`,
+        summary: `An employee inside a large organization who drives innovation, builds pilots, and explores new markets from within.`,
+        traits: `Resourcefulness Over Resources, Bias for Action, Politically Savvy, Calculated Risk ("forgiveness, not permission"), Customer-Obsessed.`,
+        capital: `Bootstraps without formal budgets, then pitches a 1-page ROI/cost-savings case to executive sponsors.`,
+        example: `Product engineers piloting an internal AI workflow or new cloud product line inside an enterprise.`
+      },
+      {
+        id: `social`,
+        title: `The Social Entrepreneur`,
+        tag: `Mission-First Impact`,
+        role: `Solver of Pressing Social Issues`,
+        summary: `Driven by a mission to create positive social or environmental change; profit is a means to sustain and scale impact, not the end goal.`,
+        traits: `Internal Locus of Control, Empathy, Persistence, Resource Orchestration under constraints.`,
+        capital: `Blends earned revenue with mission-aligned capital to expand societal value.`,
+        example: `Ventures expanding clean energy access, affordable edtech, or healthcare logistics.`
+      },
+      {
+        id: `smallbiz`,
+        title: `The Small Business Entrepreneur`,
+        tag: `Income & Independence`,
+        role: `Owner-Operator`,
+        summary: `Opens a business primarily to generate sustainable income and support a family without chasing venture-scale hypergrowth.`,
+        traits: `Proactiveness, Financial Prudence, Direct Customer Relationships.`,
+        capital: `Funded via personal savings, friends and family, or bank loans rather than venture capital.`,
+        example: `Independent restaurants, local retail shops, or boutique consulting firms.`
+      },
+      {
+        id: `imitative`,
+        title: `The Imitative Entrepreneur`,
+        tag: `Proven Model Transfer`,
+        role: `Localizer & Optimizer`,
+        summary: `Adopts an existing successful business model and replicates it in a new geography or segment, often with tailored improvements.`,
+        traits: `Execution Discipline, Market Research, Operational Efficiency.`,
+        capital: `Lower concept risk allows faster focus on unit economics and local distribution.`,
+        example: `Adapting a proven rideshare, delivery, or SaaS playbook to an underserved regional market.`
+      }
+    ];
+
+    const founderCases = [
+      {
+        id: `hastings`,
+        title: `Reed Hastings — Netflix`,
+        tag: `Architect · Catalyst · Engine`,
+        role: `Business Model Transformation`,
+        summary: `Exemplifies the three-part founder role: Architect designing the shift from DVDs to streaming, Catalyst igniting an industry transition, and Engine driving massive tech and business model change.`,
+        traits: `Strategic foresight, willingness to cannibalize legacy revenue before competitors do.`,
+        capital: `Transitioned physical DVD logistics into a cloud-native subscription (SaaS) model.`,
+        example: `Shift from DVD-by-mail to global streaming platform.`
+      },
+      {
+        id: `jobs`,
+        title: `Steve Jobs — Apple`,
+        tag: `Resilience & Grit`,
+        role: `Design-Driven Cultural Architect`,
+        summary: `Demonstrates grit—being fired from the company he co-founded, learning from setbacks, and returning to rebuild Apple around relentless product and cultural excellence.`,
+        traits: `Resilience & Perseverance (Grit), Design Obsession, High Standards.`,
+        capital: `Intangible cultural and brand assets paired with vertical hardware-software integration.`,
+        example: `iPhone product innovation that redefined mobile computing.`
+      },
+      {
+        id: `bezos`,
+        title: `Jeff Bezos — Amazon`,
+        tag: `Risk Tolerance`,
+        role: `Long-Term Capital Allocator`,
+        summary: `Left a stable, lucrative career to launch "an online bookstore" under high uncertainty, later expanding into cloud infrastructure (AWS).`,
+        traits: `High Tolerance for Ambiguity & Risk, Long-Term Focus, Customer Obsession.`,
+        capital: `Built usage-based cloud infrastructure (AWS) alongside global e-commerce logistics.`,
+        example: `Evolving from books to cloud infrastructure monetization.`
+      },
+      {
+        id: `musk`,
+        title: `Elon Musk — SpaceX`,
+        tag: `Vision & Passion`,
+        role: `First-Principles Innovator`,
+        summary: `Saw a future in reusable orbital launch systems that incumbents dismissed, maintaining intense drive through early launch failures.`,
+        traits: `Vision & Passion, Tolerance for Ambiguity, Resilience.`,
+        capital: `Marshaled deep engineering talent and proprietary aerospace IP.`,
+        example: `Reusable rocket engineering disrupting legacy launch economics.`
+      },
+      {
+        id: `zuckerberg`,
+        title: `Mark Zuckerberg — Facebook`,
+        tag: `Proactiveness & Initiative`,
+        role: `Bias for Action`,
+        summary: `Did not wait for institutional permission or large budgets—built and shipped early social software directly from a college dorm room.`,
+        traits: `Proactiveness & Initiative, Rapid Iteration, Network Effects.`,
+        capital: `Software execution + viral campus distribution before scaling infrastructure.`,
+        example: `Rapid launch and network-effect scaling.`
+      },
+      {
+        id: `nadella`,
+        title: `Satya Nadella — Microsoft`,
+        tag: `Strategic Thinking`,
+        role: `Enterprise Pivot Leader`,
+        summary: `Demonstrates strategic thinking and corporate renewal by pivoting Microsoft to a "Cloud-First, Mobile-First" architecture.`,
+        traits: `Strategic Thinking, Cultural Renewal, Ecosystem Partnerships.`,
+        capital: `Leveraged existing enterprise relationships and engineering talent into Azure cloud growth.`,
+        example: `Microsoft's cloud transformation and acquisition of LinkedIn.`
+      },
+      {
+        id: `airbnb`,
+        title: `Chesky & Gebbia — Airbnb`,
+        tag: `Creativity & Feasibility`,
+        role: `Lean Validators`,
+        summary: `Challenged the hospitality status quo by testing whether strangers would rent air mattresses in an apartment during a sold-out conference.`,
+        traits: `Creativity & Innovation, Resourcefulness, Hands-On Validation.`,
+        capital: `Zero-code feasibility test prior to scaling a two-sided marketplace.`,
+        example: `Air-mattress feasibility pilot -> global transaction-fee marketplace.`
+      }
+    ];
+
+    const lifecycleStages = [
+      {
+        num: `01`,
+        shortName: `Idea & Opportunity`,
+        title: `Stage 1: Idea Generation & Opportunity Recognition`,
+        mechanics: `Spotting an unmet need, workflow friction, or market gap that can be solved commercially. The best ideas emerge from acute personal or customer pain.`,
+        caseStudy: `Drew Houston repeatedly forgot his USB flash drive—sparking the insight for cloud-synced storage that became Dropbox.`,
+        skill: `Observation & Opportunity-Centric Mindset`
+      },
+      {
+        num: `02`,
+        shortName: `Feasibility Analysis`,
+        title: `Stage 2: Feasibility Analysis`,
+        mechanics: `Filtering the idea for market size, competition, technical feasibility, and willingness to pay before building complex systems.`,
+        caseStudy: `Brian Chesky & Joe Gebbia (Airbnb) tested demand by renting out air mattresses in their living room during a local design conference.`,
+        skill: `Primary Market Research & Lean Experimentation`
+      },
+      {
+        num: `03`,
+        shortName: `Business Model`,
+        title: `Stage 3: Business Model Development & Planning`,
+        mechanics: `Formalizing how the venture creates, delivers, and captures value—mapping the Lean Canvas and living Business Plan.`,
+        caseStudy: `Google pivoted from selling hardware search appliances to enterprises toward the scalable AdWords advertising model.`,
+        skill: `Business Model Design & Value Capture`
+      },
+      {
+        num: `04`,
+        shortName: `Resource Mobilization`,
+        title: `Stage 4: Resource Mobilization`,
+        mechanics: `Securing Financial Capital (savings, angels, VC, loans), Human Capital (founding team & key engineers), and Physical Capital (tech stack & workspace).`,
+        caseStudy: `Raising seed funding specifically sized to build and ship the first Minimum Viable Product (MVP).`,
+        skill: `Resource Orchestration & Term Sheet Literacy`
+      },
+      {
+        num: `05`,
+        shortName: `Venture Launch`,
+        title: `Stage 5: Venture Launch & Management`,
+        mechanics: `Releasing the product to real users, establishing day-to-day operations, customer support, and tracking initial funnel metrics.`,
+        caseStudy: `Public launch of a mobile application on the Apple App Store or Google Play with rapid feedback loops.`,
+        skill: `Flawless Execution & Customer Focus`
+      },
+      {
+        num: `06`,
+        shortName: `Growth & Scaling`,
+        title: `Stage 6: Growth & Scaling`,
+        mechanics: `Expanding repeatable customer acquisition loops, entering new markets, and scaling infrastructure while protecting unit economics.`,
+        caseStudy: `Uber's rapid city-by-city global expansion alongside Dropbox's viral two-sided referral program.`,
+        skill: `Sales & Marketing Loops + Operational Scaling`
+      },
+      {
+        num: `07`,
+        shortName: `Harvesting`,
+        title: `Stage 7: Harvesting the Venture`,
+        mechanics: `Realizing long-term capital value for founders and investors through a public listing, strategic acquisition, or cross-market merger.`,
+        caseStudy: `IPO: Snowflake's record 2020 public offering · Acquisition: Microsoft acquiring LinkedIn · Merger: DoorDash acquiring Wolt.`,
+        skill: `Strategic Exit & Capital Stewardship`
+      }
+    ];
+
+    const intrapreneurSteps = [
+      {
+        id: `identify`,
+        label: `1. Identify`,
+        title: `1. IDENTIFY — Spot the Opportunity`,
+        body: `Search for customer pain points, internal process inefficiencies, or emerging technological shifts. Apply the "Jobs to Be Done" framework: "What progress is our customer trying to make?"`
+      },
+      {
+        id: `pitch`,
+        label: `2. Pitch`,
+        title: `2. PITCH — Sell the Vision`,
+        body: `Translate technical potential into business language—revenue growth, cost savings, or customer satisfaction. Summarize the initiative in a crisp 1-page business case.`
+      },
+      {
+        id: `prototype`,
+        label: `3. Prototype`,
+        title: `3. PROTOTYPE — Build to Learn`,
+        body: `Create a Minimum Viable Product (MVP) or controlled pilot to test your core hypothesis quickly and gather empirical data that proves or disproves demand.`
+      },
+      {
+        id: `scale`,
+        label: `4. Scale`,
+        title: `4. SCALE — Integrate and Grow`,
+        body: `Hand over the validated project to core business units for full distribution, document the operational playbook, and share learnings across teams.`
+      }
+    ];
+
+    const oppSpectrumData = [
+      {
+        id: `incremental`,
+        label: `Incremental`,
+        badge: `Low Market Risk · Efficiency`,
+        title: `Incremental Innovation`,
+        definition: `Improving an existing solution for an established customer base—making current workflows faster, cheaper, or cleaner.`,
+        example: `A new code linter with faster static analysis and cleaner developer diagnostics.`,
+        implication: `Competes directly on performance and usability; easy for incumbents to copy without an unfair advantage.`
+      },
+      {
+        id: `architectural`,
+        label: `Architectural`,
+        badge: `Cross-Market Transfer`,
+        title: `Architectural Innovation`,
+        definition: `Taking proven existing technology from one domain and reconfiguring it for a brand-new market or application.`,
+        example: `Repurposing miniaturized smartphone sensors, cameras, and chips to create consumer and industrial drones.`,
+        implication: `Unlocks new segments without inventing core hardware from scratch; requires strong customer discovery in the target market.`
+      },
+      {
+        id: `disruptive`,
+        label: `Disruptive`,
+        badge: `New Value Network`,
+        title: `Disruptive Innovation`,
+        definition: `Creating an entirely new market or value network that eventually displaces entrenched legacy solutions.`,
+        example: `Cloud computing (AWS, SaaS) disrupting capital-heavy on-premise enterprise servers.`,
+        implication: `Often underestimated by incumbents (The Innovator's Dilemma) until the new cost/convenience curve dominates.`
+      },
+      {
+        id: `convergence`,
+        label: `Convergence`,
+        badge: `Tech Shift Trigger`,
+        title: `Convergence Opportunity`,
+        definition: `Combining major technological shifts (AI/ML, Blockchain, 5G, Quantum Computing) with existing developer or enterprise workflows.`,
+        example: `AI-powered coding assistants like GitHub Copilot merging large language models directly into software IDEs.`,
+        implication: `Delivers step-change productivity gains; requires deep technical feasibility plus tight workflow usability.`
+      }
+    ];
+
+    const leanCanvasPresets = {
+      saas: {
+        name: `Subscription / SaaS (e.g. Slack, Netflix)`,
+        problem: `1. Scattered team emails & lost files\n2. Slow cross-team status sync\n3. Context switching across legacy tools`,
+        solution: `1. Real-time searchable channels\n2. Automated workflow integrations\n3. Instant team onboarding`,
+        metrics: `Monthly Recurring Revenue (MRR), Net Retention, Daily Active Teams, Churn < 4%`,
+        uvp: `Replace fragmented email threads with one searchable workspace where teams ship faster.`,
+        unfair: `Deep workflow integrations + team conversation history lock-in`,
+        segments: `Remote software & product teams (10–250 employees); Early adopters: startup engineering leads`,
+        channels: `Bottom-up freemium virality, developer SEO content, product-led referrals`,
+        costs: `Cloud hosting & engineering payroll, customer acquisition (CAC), support ops`,
+        revenue: `Monthly/annual per-seat SaaS subscription ($12–$50/seat/mo)`
+      },
+      freemium: {
+        name: `Freemium (e.g. Dropbox, Zoom)`,
+        problem: `1. Files trapped on single devices\n2. Painful sharing of large attachments\n3. Version conflicts across collaborators`,
+        solution: `1. Seamless background folder sync\n2. One-click shared links\n3. Cross-OS desktop & mobile clients`,
+        metrics: `Free-to-paid conversion rate, Viral referral coefficient, Storage cost per free user`,
+        uvp: `Your files anywhere, synced automatically—start free in 60 seconds.`,
+        unfair: `Viral two-sided referral loop ("invite a friend, both get bonus storage")`,
+        segments: `Students, freelancers, and knowledge workers; paid teams needing admin controls`,
+        channels: `Referral program, word-of-mouth file sharing, organic search`,
+        costs: `Storage/bandwidth for free tier, core engineering, paid conversion marketing`,
+        revenue: `Free core tier; paid Pro/Business upgrades for storage, security, and team admin`
+      },
+      marketplace: {
+        name: `Marketplace (e.g. Uber, Fiverr)`,
+        problem: `1. High friction finding trusted local providers\n2. Opaque pricing and slow booking\n3. Idle supplier capacity`,
+        solution: `1. Instant matching & transparent upfront quotes\n2. Verified ratings & escrow payments\n3. Mobile scheduling & dispatch`,
+        metrics: `Gross Merchandise Value (GMV), Match liquidity rate, Repeat booking frequency`,
+        uvp: `Connect vetted specialists and buyers in minutes with guaranteed payment protection.`,
+        unfair: `Two-sided local network effects & verified trust/review history`,
+        segments: `Demand: Time-pressed urban consumers/SMBs · Supply: Independent service providers`,
+        channels: `City-by-city launch playbooks, local SEO, supply-side referral bonuses`,
+        costs: `Trust & safety verification, payment processing, two-sided acquisition incentives`,
+        revenue: `Platform commission charged on both buyer and supplier sides (10%–20% take rate)`
+      },
+      transaction: {
+        name: `Transaction Fee (e.g. Airbnb, App Store)`,
+        problem: `1. Expensive hotel lodging during peak demand\n2. Unused residential rooms/apartments\n3. Lack of trust between strangers`,
+        solution: `1. Peer-to-peer listing & instant booking\n2. Host insurance & identity verification\n3. Seamless multi-currency checkout`,
+        metrics: `Bookings per month, Average Order Value (AOV), Take-rate margin, Host retention`,
+        uvp: `Book unique local stays anywhere—or monetize your spare space safely.`,
+        unfair: `Global inventory density + brand trust & host community`,
+        segments: `Travelers seeking authentic/affordable stays; Homeowners with spare rooms`,
+        channels: `Conference/event partnerships, organic PR, host referral incentives`,
+        costs: `Payment gateway fees, fraud & dispute resolution, platform engineering`,
+        revenue: `Percentage transaction fee on every completed booking`
+      },
+      usage: {
+        name: `Usage-Based (e.g. AWS, Twilio)`,
+        problem: `1. Heavy upfront hardware CapEx for servers/telecom\n2. Over-provisioning for rare traffic spikes\n3. Slow infrastructure setup`,
+        solution: `1. Elastic on-demand APIs & compute\n2. Pay-per-millisecond / per-call metering\n3. Self-serve developer documentation`,
+        metrics: `API calls / compute hours consumed, Net Dollar Retention (NDR), Gross margin`,
+        uvp: `Scale infrastructure from prototype to millions of users—pay only for what you consume.`,
+        unfair: `Massive economies of scale + deep developer SDK ecosystem`,
+        segments: `Software startups, SaaS builders, and enterprise DevOps teams`,
+        channels: `Developer docs, open-source community, hackathons, startup credit programs`,
+        costs: `Data center infrastructure, energy & bandwidth, developer relations`,
+        revenue: `Metered pay-as-you-go pricing per GB, compute hour, or API request`
+      },
+      blank: {
+        name: `Custom Blank Draft`,
+        problem: ``,
+        solution: ``,
+        metrics: ``,
+        uvp: ``,
+        unfair: ``,
+        segments: ``,
+        channels: ``,
+        costs: ``,
+        revenue: ``
+      }
+    };
+
+    const defaultRisks = [
+      {
+        title: `Competitor launches similar product`,
+        prob: `Medium`,
+        impact: `High`,
+        mitigation: `Accelerate customer discovery loops, lock in unfair advantage (proprietary data / network effects), and focus on underserved early adopters.`
+      },
+      {
+        title: `Customer acquisition cost (CAC) rises`,
+        prob: `High`,
+        impact: `High`,
+        mitigation: `Diversify beyond paid ads into organic SEO content, referral loops (Dropbox model), and higher-converting onboarding demos.`
+      },
+      {
+        title: `Key hire departs`,
+        prob: `Low`,
+        impact: `High`,
+        mitigation: `Document core architecture, cross-train team members, align equity vesting, and maintain a warm recruiting pipeline for critical skill gaps.`
+      }
+    ];
+
+    /* ============================================================
+       APPLICATION STATE
+       ============================================================ */
+    let appState = {
+      founderTab: `archetypes`,
+      founderId: `scalable`,
+      lifecycleIndex: 0,
+      intraStepId: `identify`,
+      oppSpectrumId: `incremental`,
+      filters: { value: 4, usability: 4, feasibility: 5, viability: 3 },
+      canvasPreset: `saas`,
+      leanCanvas: Object.assign({}, leanCanvasPresets.saas),
+      funnel: { visitors: 10000, budget: 2000, leadRate: 4.0, closeRate: 10.0 },
+      risks: defaultRisks.slice(),
+      financial: {
+        preset: `baseline`,
+        startCust: 10,
+        growthPct: 20,
+        price: 50,
+        mktgBudget: 2000,
+        fixedOps: 4500,
+        startCash: 45000
+      },
+      scheduleVisible: false
+    };
+
+    let saasChartInstance = null;
+    let saveDebounceTimer = null;
+
+    /* ============================================================
+       PERSISTENCE HELPERS (notebookAppApi)
+       ============================================================ */
+    function scheduleStateSave() {
+      const badge = document.getElementById(`persistence-badge`);
+      if (badge) badge.textContent = `Saving changes…`;
+      clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(function() {
+        persistStateNow();
+      }, 250);
+    }
+
+    async function persistStateNow() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+        const badge = document.getElementById(`persistence-badge`);
+        if (badge) badge.textContent = `State Synced`;
+      } catch (err) {
+        const badge = document.getElementById(`persistence-badge`);
+        if (badge) badge.textContent = `Local Session`;
+      }
+    }
+
+    /* ============================================================
+       SECTION 01: FOUNDER & CASE EXPLORER
+       ============================================================ */
+    function switchFounderTab(tab) {
+      appState.founderTab = tab;
+      const tabArch = document.getElementById(`tab-archetypes`);
+      const tabCases = document.getElementById(`tab-cases`);
+      if (tabArch) tabArch.classList.toggle(`is-active`, tab === `archetypes`);
+      if (tabCases) tabCases.classList.toggle(`is-active`, tab === `cases`);
+      const list = tab === `archetypes` ? founderArchetypes : founderCases;
+      if (list.length > 0) appState.founderId = list[0].id;
+      renderFounderExplorer();
+      scheduleStateSave();
+    }
+
+    function selectFounderItem(id) {
+      appState.founderId = id;
+      renderFounderExplorer();
+      scheduleStateSave();
+    }
+
+    function renderFounderExplorer() {
+      const listEl = document.getElementById(`founder-selector-list`);
+      const detailEl = document.getElementById(`founder-detail-panel`);
+      if (!listEl || !detailEl) return;
+
+      const items = appState.founderTab === `archetypes` ? founderArchetypes : founderCases;
+      let active = items.find(function(x) { return x.id === appState.founderId; });
+      if (!active) {
+        active = items[0];
+        appState.founderId = active.id;
+      }
+
+      listEl.innerHTML = items.map(function(item) {
+        const isActive = item.id === active.id;
+        return `<button type="button" role="option" aria-selected="${isActive}" class="selector-item ${isActive ? `is-active` : ``}" onclick="selectFounderItem('${item.id}')">
+          <span>${item.title}</span>
+          <span class="index-num">${item.tag}</span>
+        </button>`;
+      }).join(``);
+
+      detailEl.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <span class="tag-chip">${active.tag}</span>
+          <span class="index-num">${active.role}</span>
+        </div>
+        <h3 class="subhead" style="margin-bottom: var(--space-xs);">${active.title}</h3>
+        <p style="margin: 0 0 var(--space-md); font-size: 0.96rem;">${active.summary}</p>
+        <div style="display: grid; gap: var(--space-sm); font-size: 0.9rem; border-top: var(--card-border); padding-top: var(--space-sm);">
+          <div><strong>Core Traits &amp; Skills:</strong> ${active.traits}</div>
+          <div><strong>Resource &amp; Model Strategy:</strong> ${active.capital}</div>
+          <div><strong>Course Illustration:</strong> ${active.example}</div>
+        </div>
+      `;
+    }
+
+    /* ============================================================
+       SECTION 02: 7-STAGE LIFECYCLE & INTRAPRENEURSHIP
+       ============================================================ */
+    function selectLifecycleStage(idx) {
+      if (idx < 0 || idx >= lifecycleStages.length) return;
+      appState.lifecycleIndex = idx;
+      renderLifecycle();
+      scheduleStateSave();
+    }
+
+    function stepLifecycle(delta) {
+      const next = appState.lifecycleIndex + delta;
+      if (next >= 0 && next < lifecycleStages.length) {
+        selectLifecycleStage(next);
+      }
+    }
+
+    function renderLifecycle() {
+      const railEl = document.getElementById(`lifecycle-rail`);
+      const detailEl = document.getElementById(`lifecycle-detail`);
+      const prevBtn = document.getElementById(`btn-prev-stage`);
+      const nextBtn = document.getElementById(`btn-next-stage`);
+      if (!railEl || !detailEl) return;
+
+      const idx = Math.max(0, Math.min(lifecycleStages.length - 1, appState.lifecycleIndex));
+      appState.lifecycleIndex = idx;
+
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === lifecycleStages.length - 1;
+
+      railEl.innerHTML = lifecycleStages.map(function(st, i) {
+        const isActive = i === idx;
+        return `<button type="button" role="tab" aria-selected="${isActive}" class="stage-btn ${isActive ? `is-active` : ``}" onclick="selectLifecycleStage(${i})">
+          <span class="stage-num">${st.num}</span>
+          <span class="stage-name">${st.shortName}</span>
+        </button>`;
+      }).join(``);
+
+      const current = lifecycleStages[idx];
+      detailEl.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+          <span class="tag-chip tag-chip-slate">Stage ${current.num} of 07</span>
+          <span class="index-num">Primary Skill: ${current.skill}</span>
+        </div>
+        <h3 class="subhead" style="margin-bottom: var(--space-xs);">${current.title}</h3>
+        <p style="margin: 0 0 var(--space-sm);">${current.mechanics}</p>
+        <div style="background: var(--surface-container-low); border: var(--card-border); border-radius: var(--rounded); padding: var(--space-sm) var(--space-md); font-size: 0.92rem;">
+          <strong>Tech Case Study:</strong> ${current.caseStudy}
+        </div>
+      `;
+    }
+
+    function selectIntraStep(id) {
+      appState.intraStepId = id;
+      renderIntraSteps();
+      scheduleStateSave();
+    }
+
+    function renderIntraSteps() {
+      const pillsEl = document.getElementById(`intra-step-pills`);
+      const detailEl = document.getElementById(`intra-step-detail`);
+      if (!pillsEl || !detailEl) return;
+
+      let active = intrapreneurSteps.find(function(s) { return s.id === appState.intraStepId; });
+      if (!active) {
+        active = intrapreneurSteps[0];
+        appState.intraStepId = active.id;
+      }
+
+      pillsEl.innerHTML = intrapreneurSteps.map(function(s) {
+        const isActive = s.id === active.id;
+        return `<button type="button" class="btn btn-secondary ${isActive ? `is-active` : ``}" onclick="selectIntraStep('${s.id}')">${s.label}</button>`;
+      }).join(``);
+
+      detailEl.innerHTML = `
+        <strong style="display: block; margin-bottom: var(--space-xs); color: var(--secondary);">${active.title}</strong>
+        <p style="margin: 0; font-size: 0.92rem;">${active.body}</p>
+      `;
+    }
+
+    /* ============================================================
+       SECTION 03: OPPORTUNITY SPECTRUM, 4-FILTER & LEAN CANVAS
+       ============================================================ */
+    function selectOppSpectrum(id) {
+      appState.oppSpectrumId = id;
+      renderOppSpectrum();
+      scheduleStateSave();
+    }
+
+    function renderOppSpectrum() {
+      const pillsEl = document.getElementById(`opp-spectrum-pills`);
+      const detailEl = document.getElementById(`opp-spectrum-detail`);
+      if (!pillsEl || !detailEl) return;
+
+      let active = oppSpectrumData.find(function(o) { return o.id === appState.oppSpectrumId; });
+      if (!active) {
+        active = oppSpectrumData[0];
+        appState.oppSpectrumId = active.id;
+      }
+
+      pillsEl.innerHTML = oppSpectrumData.map(function(o) {
+        const isActive = o.id === active.id;
+        return `<button type="button" class="btn btn-secondary ${isActive ? `is-active` : ``}" onclick="selectOppSpectrum('${o.id}')">${o.label}</button>`;
+      }).join(``);
+
+      detailEl.innerHTML = `
+        <div style="margin-bottom: var(--space-xs);"><span class="tag-chip">${active.badge}</span></div>
+        <h4 class="subhead" style="margin-bottom: var(--space-xs);">${active.title}</h4>
+        <p style="margin: 0 0 var(--space-sm); font-size: 0.94rem;">${active.definition}</p>
+        <p style="margin: 0 0 var(--space-xs); font-size: 0.9rem;"><strong>Course Example:</strong> ${active.example}</p>
+        <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);"><strong>Strategic Note:</strong> ${active.implication}</p>
+      `;
+    }
+
+    function updateOpportunityScore() {
+      const valEl = document.getElementById(`filter-value`);
+      const useEl = document.getElementById(`filter-usability`);
+      const feaEl = document.getElementById(`filter-feasibility`);
+      const viaEl = document.getElementById(`filter-viability`);
+      if (!valEl || !useEl || !feaEl || !viaEl) return;
+
+      const v = Number(valEl.value);
+      const u = Number(useEl.value);
+      const f = Number(feaEl.value);
+      const vi = Number(viaEl.value);
+
+      appState.filters = { value: v, usability: u, feasibility: f, viability: vi };
+
+      const lblV = document.getElementById(`val-score-label`);
+      const lblU = document.getElementById(`use-score-label`);
+      const lblF = document.getElementById(`fea-score-label`);
+      const lblVi = document.getElementById(`via-score-label`);
+      if (lblV) lblV.textContent = String(v);
+      if (lblU) lblU.textContent = String(u);
+      if (lblF) lblF.textContent = String(f);
+      if (lblVi) lblVi.textContent = String(vi);
+
+      const total = v + u + f + vi;
+      const minScore = Math.min(v, u, f, vi);
+      const box = document.getElementById(`opp-verdict-box`);
+      if (!box) return;
+
+      let chipClass = `tag-chip-pine`;
+      let statusLabel = `Persevere &rarr; Build MVP`;
+      let guidance = `Strong Problem/Solution Fit (${total}/20). Run a Concierge or Wizard of Oz MVP to measure real usage data and complete the Build-Measure-Learn loop.`;
+
+      if (v <= 2) {
+        chipClass = `tag-chip-red`;
+        statusLabel = `Pivot Required · Weak Market Need`;
+        guidance = `High risk of the "If we build it, they will come" trap (${total}/20). Return to primary customer interviews using The Mom Test before writing code.`;
+      } else if (minScore <= 2 || total < 13) {
+        chipClass = ``;
+        statusLabel = `Refine & Test Bottleneck`;
+        guidance = `Your lowest filter (${minScore}/5) creates execution risk (${total}/20). Validate business model pricing or simplify UX before full launch.`;
+      }
+
+      box.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+          <span class="tag-chip ${chipClass}">${statusLabel}</span>
+          <span class="index-num">Composite Score: ${total} / 20</span>
+        </div>
+        <p style="margin: 0; font-size: 0.92rem;">${guidance}</p>
+        <div style="margin-top: var(--space-sm); font-family: var(--font-label); font-size: 0.75rem; color: var(--secondary);">
+          LOOP: Idea &rarr; Market Research &rarr; Build (MVP) &rarr; Measure (Data) &rarr; Learn &rarr; Pivot or Persevere
+        </div>
+      `;
+      scheduleStateSave();
+    }
+
+    function applyLeanCanvasPreset(key) {
+      const preset = leanCanvasPresets[key];
+      if (!preset) return;
+      appState.canvasPreset = key;
+      appState.leanCanvas = Object.assign({}, preset);
+      renderLeanCanvas();
+      scheduleStateSave();
+    }
+
+    function renderLeanCanvas() {
+      const pillsEl = document.getElementById(`revenue-preset-pills`);
+      if (pillsEl) {
+        const keys = [`saas`, `freemium`, `marketplace`, `transaction`, `usage`, `blank`];
+        pillsEl.innerHTML = keys.map(function(k) {
+          const isActive = appState.canvasPreset === k;
+          return `<button type="button" class="btn btn-secondary ${isActive ? `is-active` : ``}" onclick="applyLeanCanvasPreset('${k}')">${leanCanvasPresets[k].name}</button>`;
+        }).join(``);
+      }
+
+      const mapIds = {
+        problem: `lc-problem`,
+        solution: `lc-solution`,
+        metrics: `lc-metrics`,
+        uvp: `lc-uvp`,
+        unfair: `lc-unfair`,
+        segments: `lc-segments`,
+        channels: `lc-channels`,
+        costs: `lc-costs`,
+        revenue: `lc-revenue`
+      };
+      Object.keys(mapIds).forEach(function(field) {
+        const el = document.getElementById(mapIds[field]);
+        if (el) el.value = appState.leanCanvas[field] || ``;
+      });
+    }
+
+    function onLeanCanvasInput() {
+      const mapIds = {
+        problem: `lc-problem`,
+        solution: `lc-solution`,
+        metrics: `lc-metrics`,
+        uvp: `lc-uvp`,
+        unfair: `lc-unfair`,
+        segments: `lc-segments`,
+        channels: `lc-channels`,
+        costs: `lc-costs`,
+        revenue: `lc-revenue`
+      };
+      Object.keys(mapIds).forEach(function(field) {
+        const el = document.getElementById(mapIds[field]);
+        if (el) appState.leanCanvas[field] = el.value;
+      });
+      const status = document.getElementById(`canvas-save-status`);
+      if (status) status.textContent = `Draft updated`;
+      scheduleStateSave();
+    }
+
+    function resetLeanCanvas(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to reset`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset Canvas`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Canvas`;
+      applyLeanCanvasPreset(`saas`);
+    }
+
+    /* ============================================================
+       SECTION 04: MARKETING FUNNEL & RISK REGISTER
+       ============================================================ */
+    function updateFunnel() {
+      const visEl = document.getElementById(`funnel-visitors`);
+      const budEl = document.getElementById(`funnel-budget`);
+      const leadRateEl = document.getElementById(`funnel-lead-rate`);
+      const closeRateEl = document.getElementById(`funnel-close-rate`);
+      if (!visEl || !budEl || !leadRateEl || !closeRateEl) return;
+
+      const visitors = Math.max(100, Number(visEl.value) || 10000);
+      const budget = Math.max(0, Number(budEl.value) || 0);
+      const leadRate = Math.max(0.1, Number(leadRateEl.value) || 4.0);
+      const closeRate = Math.max(0.1, Number(closeRateEl.value) || 10.0);
+
+      appState.funnel = { visitors: visitors, budget: budget, leadRate: leadRate, closeRate: closeRate };
+
+      const leadRateTxt = document.getElementById(`lead-rate-val`);
+      const closeRateTxt = document.getElementById(`close-rate-val`);
+      if (leadRateTxt) leadRateTxt.textContent = leadRate.toFixed(1);
+      if (closeRateTxt) closeRateTxt.textContent = closeRate.toFixed(1);
+
+      const leads = Math.round(visitors * (leadRate / 100));
+      const customers = Math.max(0, Math.round(leads * (closeRate / 100)));
+      const overallPct = (customers / visitors) * 100;
+
+      const outVis = document.getElementById(`funnel-out-visitors`);
+      const outLeads = document.getElementById(`funnel-out-leads`);
+      const outCust = document.getElementById(`funnel-out-customers`);
+      if (outVis) outVis.textContent = `${visitors.toLocaleString()} visitors`;
+      if (outLeads) outLeads.textContent = `${leads.toLocaleString()} leads`;
+      if (outCust) outCust.textContent = `${customers.toLocaleString()} customers`;
+
+      const bar2 = document.getElementById(`funnel-bar-2`);
+      const bar3 = document.getElementById(`funnel-bar-3`);
+      if (bar2) {
+        bar2.style.width = `${Math.max(12, Math.min(100, leadRate * 5))}%`;
+        bar2.textContent = `${leadRate.toFixed(1)}%`;
+      }
+      if (bar3) {
+        bar3.style.width = `${Math.max(10, Math.min(100, overallPct * 20))}%`;
+        bar3.textContent = `${overallPct.toFixed(2)}%`;
+      }
+
+      const cplEl = document.getElementById(`funnel-cpl`);
+      const cacEl = document.getElementById(`funnel-cac`);
+      if (cplEl) cplEl.textContent = leads > 0 ? `$${(budget / leads).toFixed(2)}` : `N/A`;
+      if (cacEl) cacEl.textContent = customers > 0 ? `$${(budget / customers).toFixed(2)}` : `N/A`;
+
+      scheduleStateSave();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function renderRiskTable() {
+      const tbody = document.getElementById(`risk-table-body`);
+      if (!tbody) return;
+
+      tbody.innerHTML = appState.risks.map(function(r) {
+        const badgeCls = r.impact === `High` ? `tag-chip-red` : (r.impact === `Medium` ? `` : `tag-chip-pine`);
+        return `<tr>
+          <td><strong>${escapeHtml(r.title)}</strong></td>
+          <td><span class="index-num">${escapeHtml(r.prob)}</span></td>
+          <td><span class="tag-chip ${badgeCls}">${escapeHtml(r.impact)}</span></td>
+          <td>${escapeHtml(r.mitigation)}</td>
+        </tr>`;
+      }).join(``);
+    }
+
+    function addRiskRow() {
+      const titleEl = document.getElementById(`risk-title-input`);
+      const probEl = document.getElementById(`risk-prob-input`);
+      const impactEl = document.getElementById(`risk-impact-input`);
+      const mitEl = document.getElementById(`risk-mit-input`);
+      const msgEl = document.getElementById(`risk-form-msg`);
+      if (!titleEl || !probEl || !impactEl || !mitEl) return;
+
+      const title = titleEl.value.trim();
+      const mitigation = mitEl.value.trim();
+      if (title.length < 3 || mitigation.length < 4) {
+        if (msgEl) {
+          msgEl.classList.add(`is-warning`);
+          msgEl.textContent = `Enter both a risk event and a concrete mitigation strategy (at least 4 characters).`;
+        }
+        return;
+      }
+
+      appState.risks.push({
+        title: title,
+        prob: probEl.value,
+        impact: impactEl.value,
+        mitigation: mitigation
+      });
+
+      titleEl.value = ``;
+      mitEl.value = ``;
+      if (msgEl) {
+        msgEl.classList.remove(`is-warning`);
+        msgEl.textContent = `Risk added to register.`;
+      }
+      renderRiskTable();
+      scheduleStateSave();
+    }
+
+    /* ============================================================
+       SECTION 05: 12-MONTH SAAS FINANCIAL MODEL
+       ============================================================ */
+    function syncStartCustFromSlider(val) {
+      const num = document.getElementById(`num-start-cust`);
+      if (num) num.value = val;
+      appState.financial.startCust = Number(val);
+      appState.financial.preset = `custom`;
+      updateFinancialModel();
+    }
+    function syncStartCustFromNumber(val) {
+      const sld = document.getElementById(`slider-start-cust`);
+      if (sld) sld.value = val;
+      appState.financial.startCust = Math.max(1, Number(val) || 10);
+      appState.financial.preset = `custom`;
+      updateFinancialModel();
+    }
+
+    function syncGrowthFromSlider(val) {
+      const num = document.getElementById(`num-growth`);
+      if (num) num.value = val;
+      appState.financial.growthPct = Number(val);
+      appState.financial.preset = `custom`;
+      updateFinancialModel();
+    }
+    function syncGrowthFromNumber(val) {
+      const sld = document.getElementById(`slider-growth`);
+      if (sld) sld.value = val;
+      appState.financial.growthPct = Math.max(0, Number(val) || 0);
+      appState.financial.preset = `custom`;
+      updateFinancialModel();
+    }
+
+    function syncPriceFromSlider(val) {
+      const num = document.getElementById(`num-price`);
+      if (num) num.value = val;
+      appState.financial.price = Number(val);
+      appState.financial.preset = `custom`;
+      updateFinancialModel();
+    }
+    function syncPriceFromNumber(val) {
+      const sld = document.getElementById(`slider-price`);
+      if (sld) sld.value = val;
+      appState.financial.price = Math.max(1, Number(val) || 50);
+      appState.financial.preset = `custom`;
+      updateFinancialModel();
+    }
+
+    function syncMktgFromSlider(val) {
+      const num = document.getElementById(`num-mktg`);
+      if (num) num.value = val;
+      appState.financial.mktgBudget = Number(val);
+      appState.financial.preset = `custom`;
+      updateFinancialModel();
+    }
+    function syncMktgFromNumber(val) {
+      const sld = document.getElementById(`slider-mktg`);
+      if (sld) sld.value = val;
+      appState.financial.mktgBudget = Math.max(0, Number(val) || 0);
+      appState.financial.preset = `custom`;
+      updateFinancialModel();
+    }
+
+    function syncFixedFromSlider(val) {
+      const num = document.getElementById(`num-fixed`);
+      if (num) num.value = val;
+      appState.financial.fixedOps = Number(val);
+      appState.financial.preset = `custom`;
+      updateFinancialModel();
+    }
+    function syncFixedFromNumber(val) {
+      const sld = document.getElementById(`slider-fixed`);
+      if (sld) sld.value = val;
+      appState.financial.fixedOps = Math.max(0, Number(val) || 0);
+      appState.financial.preset = `custom`;
+      updateFinancialModel();
+    }
+
+    function syncCashFromSlider(val) {
+      const num = document.getElementById(`num-cash`);
+      if (num) num.value = val;
+      appState.financial.startCash = Number(val);
+      appState.financial.preset = `custom`;
+      updateFinancialModel();
+    }
+    function syncCashFromNumber(val) {
+      const sld = document.getElementById(`slider-cash`);
+      if (sld) sld.value = val;
+      appState.financial.startCash = Math.max(0, Number(val) || 0);
+      appState.financial.preset = `custom`;
+      updateFinancialModel();
+    }
+
+    function applyFinancialPreset(key) {
+      const presets = {
+        baseline: { startCust: 10, growthPct: 20, price: 50, mktgBudget: 2000, fixedOps: 4500, startCash: 45000 },
+        viral: { startCust: 15, growthPct: 30, price: 50, mktgBudget: 2000, fixedOps: 4500, startCash: 45000 },
+        stress: { startCust: 10, growthPct: 14, price: 45, mktgBudget: 4000, fixedOps: 5500, startCash: 45000 }
+      };
+      const p = presets[key];
+      if (!p) return;
+      appState.financial = Object.assign({ preset: key }, p);
+      syncFinancialInputsToUI();
+      updateFinancialModel();
+    }
+
+    function syncFinancialInputsToUI() {
+      const f = appState.financial;
+      const pairs = [
+        [`slider-start-cust`, `num-start-cust`, f.startCust],
+        [`slider-growth`, `num-growth`, f.growthPct],
+        [`slider-price`, `num-price`, f.price],
+        [`slider-mktg`, `num-mktg`, f.mktgBudget],
+        [`slider-fixed`, `num-fixed`, f.fixedOps],
+        [`slider-cash`, `num-cash`, f.startCash]
+      ];
+      pairs.forEach(function(pair) {
+        const s = document.getElementById(pair[0]);
+        const n = document.getElementById(pair[1]);
+        if (s) s.value = pair[2];
+        if (n) n.value = pair[2];
+      });
+
+      const bBase = document.getElementById(`preset-baseline`);
+      const bVir = document.getElementById(`preset-viral`);
+      const bStr = document.getElementById(`preset-stress`);
+      if (bBase) bBase.classList.toggle(`is-active`, f.preset === `baseline`);
+      if (bVir) bVir.classList.toggle(`is-active`, f.preset === `viral`);
+      if (bStr) bStr.classList.toggle(`is-active`, f.preset === `stress`);
+    }
+
+    function computeFinancialSchedule() {
+      const f = appState.financial;
+      const grossMargin = 0.85;
+      let cash = f.startCash;
+      let customers = f.startCust;
+      const rows = [];
+
+      for (let m = 1; m <= 12; m++) {
+        if (m > 1) {
+          customers = Math.max(1, customers * (1 + f.growthPct / 100));
+        }
+        const activeRounded = Math.round(customers);
+        const mrr = activeRounded * f.price;
+        const grossProfit = mrr * grossMargin;
+        const totalOpEx = f.mktgBudget + f.fixedOps;
+        const netFlow = grossProfit - totalOpEx;
+        cash += netFlow;
+
+        rows.push({
+          month: m,
+          customers: activeRounded,
+          mrr: mrr,
+          grossProfit: grossProfit,
+          totalOpEx: totalOpEx,
+          netFlow: netFlow,
+          cash: cash
+        });
+      }
+      return rows;
+    }
+
+    function formatUsd(val) {
+      const sign = val < 0 ? `-` : ``;
+      return `${sign}$${Math.abs(Math.round(val)).toLocaleString()}`;
+    }
+
+    function updateFinancialModel() {
+      const bBase = document.getElementById(`preset-baseline`);
+      const bVir = document.getElementById(`preset-viral`);
+      const bStr = document.getElementById(`preset-stress`);
+      if (bBase) bBase.classList.toggle(`is-active`, appState.financial.preset === `baseline`);
+      if (bVir) bVir.classList.toggle(`is-active`, appState.financial.preset === `viral`);
+      if (bStr) bStr.classList.toggle(`is-active`, appState.financial.preset === `stress`);
+
+      const rows = computeFinancialSchedule();
+      const m12 = rows[rows.length - 1];
+      const breakEvenRow = rows.find(function(r) { return r.netFlow >= 0; });
+
+      // LTV / CAC calculation
+      const monthlyChurn = 0.04;
+      const grossMargin = 0.85;
+      const ltv = (appState.financial.price * grossMargin) / monthlyChurn;
+      const avgMonthlyNewCust = Math.max(1, (m12.customers - appState.financial.startCust) / 11 + (m12.customers * monthlyChurn * 0.5));
+      const blendedCac = appState.financial.mktgBudget / avgMonthlyNewCust;
+      const ltvCacRatio = blendedCac > 0 ? ltv / blendedCac : 0;
+
+      const kpiMrr = document.getElementById(`kpi-mrr`);
+      const kpiCust = document.getElementById(`kpi-cust-note`);
+      const kpiBe = document.getElementById(`kpi-breakeven`);
+      const kpiBurn = document.getElementById(`kpi-burn-note`);
+      const kpiCash = document.getElementById(`kpi-cash`);
+      const kpiRunway = document.getElementById(`kpi-runway-note`);
+      const kpiRatio = document.getElementById(`kpi-ltvcac`);
+      const kpiRatioNote = document.getElementById(`kpi-ltvcac-note`);
+
+      if (kpiMrr) kpiMrr.textContent = formatUsd(m12.mrr);
+      if (kpiCust) kpiCust.textContent = `${m12.customers.toLocaleString()} active subscribers`;
+      if (kpiBe) kpiBe.textContent = breakEvenRow ? `Month ${breakEvenRow.month}` : `Beyond M12`;
+      if (kpiBurn) kpiBurn.textContent = `M12 Net: ${formatUsd(m12.netFlow)}/mo`;
+      if (kpiCash) kpiCash.textContent = formatUsd(m12.cash);
+      if (kpiRunway) {
+        kpiRunway.textContent = m12.cash > 0 ? `Solvent at Month 12` : `Cash depleted — raise or cut burn`;
+      }
+      if (kpiRatio) kpiRatio.textContent = `${ltvCacRatio.toFixed(1)}x`;
+      if (kpiRatioNote) {
+        kpiRatioNote.textContent = ltvCacRatio >= 3 ? `Healthy unit economics (>= 3.0x)` : `Below 3.0x target — optimize CAC`;
+      }
+
+      // Render Schedule Table
+      const tbody = document.getElementById(`schedule-table-body`);
+      if (tbody) {
+        tbody.innerHTML = rows.map(function(r) {
+          return `<tr>
+            <td><strong>Month ${r.month}</strong></td>
+            <td class="num">${r.customers.toLocaleString()}</td>
+            <td class="num">${formatUsd(r.mrr)}</td>
+            <td class="num">${formatUsd(r.grossProfit)}</td>
+            <td class="num">${formatUsd(r.totalOpEx)}</td>
+            <td class="num">${formatUsd(r.netFlow)}</td>
+            <td class="num"><strong>${formatUsd(r.cash)}</strong></td>
+          </tr>`;
+        }).join(``);
+      }
+
+      renderFinancialChart(rows);
+      scheduleStateSave();
+    }
+
+    function renderFinancialChart(rows) {
+      const canvas = document.getElementById(`saasFinancialChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const colData1 = styles.getPropertyValue(`--data-1`).trim();
+      const colData2 = styles.getPropertyValue(`--data-2`).trim();
+      const colData4 = styles.getPropertyValue(`--data-4`).trim();
+      const colContext = styles.getPropertyValue(`--outline-variant`).trim();
+      const colText = styles.getPropertyValue(`--on-surface-variant`).trim();
+      const fontLabel = styles.getPropertyValue(`--font-label`).trim();
+
+      const labels = rows.map(function(r) { return `M${r.month}`; });
+      const mrrData = rows.map(function(r) { return Math.round(r.mrr); });
+      const opExData = rows.map(function(r) { return Math.round(r.totalOpEx); });
+      const cashData = rows.map(function(r) { return Math.round(r.cash); });
+
+      if (saasChartInstance) {
+        saasChartInstance.data.labels = labels;
+        saasChartInstance.data.datasets[0].data = mrrData;
+        saasChartInstance.data.datasets[1].data = opExData;
+        saasChartInstance.data.datasets[2].data = cashData;
+        saasChartInstance.update();
+        return;
+      }
+
+      saasChartInstance = new Chart(canvas, {
+        type: `line`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `Monthly Revenue (MRR)`,
+              data: mrrData,
+              borderColor: colData1,
+              backgroundColor: colData1,
+              borderWidth: 2.5,
+              tension: 0.2,
+              yAxisID: `y`
+            },
+            {
+              label: `Total Monthly Costs (Mktg + Ops)`,
+              data: opExData,
+              borderColor: colData4,
+              backgroundColor: colData4,
+              borderWidth: 2,
+              borderDash: [5, 4],
+              tension: 0,
+              yAxisID: `y`
+            },
+            {
+              label: `Ending Cash Balance`,
+              data: cashData,
+              borderColor: colData2,
+              backgroundColor: colData2,
+              borderWidth: 2.5,
+              tension: 0.2,
+              yAxisID: `y1`
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: `index`, intersect: false },
+          plugins: {
+            legend: {
+              position: `top`,
+              align: `start`,
+              labels: {
+                color: colText,
+                font: { family: fontLabel, size: 11 },
+                boxWidth: 14
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: colContext },
+              ticks: { color: colText, font: { family: fontLabel, size: 11 } }
+            },
+            y: {
+              type: `linear`,
+              position: `left`,
+              title: {
+                display: true,
+                text: `MRR & Monthly Costs ($)`,
+                color: colText,
+                font: { family: fontLabel, size: 11 }
+              },
+              grid: { color: colContext },
+              ticks: {
+                color: colText,
+                font: { family: fontLabel, size: 11 },
+                callback: function(v) { return `$${v.toLocaleString()}`; }
+              }
+            },
+            y1: {
+              type: `linear`,
+              position: `right`,
+              title: {
+                display: true,
+                text: `Cash Balance ($)`,
+                color: colData2,
+                font: { family: fontLabel, size: 11 }
+              },
+              grid: { drawOnChartArea: false },
+              ticks: {
+                color: colText,
+                font: { family: fontLabel, size: 11 },
+                callback: function(v) { return `$${v.toLocaleString()}`; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function toggleScheduleTable() {
+      const wrap = document.getElementById(`schedule-table-wrap`);
+      const btn = document.getElementById(`btn-toggle-schedule`);
+      if (!wrap || !btn) return;
+      appState.scheduleVisible = !appState.scheduleVisible;
+      wrap.style.display = appState.scheduleVisible ? `block` : `none`;
+      btn.textContent = appState.scheduleVisible
+        ? `Hide Tab 2: 12-Month P&L & Cash Flow Table`
+        : `Show Tab 2: 12-Month P&L & Cash Flow Table`;
+      scheduleStateSave();
+    }
+
+    function exportFinancialCsv() {
+      const rows = computeFinancialSchedule();
+      const lines = [`Month,Active Customers,MRR ($),Gross Profit ($),Total Costs ($),Net Burn/Profit ($),Ending Cash ($)`];
+      rows.forEach(function(r) {
+        lines.push(`${r.month},${r.customers},${r.mrr.toFixed(0)},${r.grossProfit.toFixed(0)},${r.totalOpEx.toFixed(0)},${r.netFlow.toFixed(0)},${r.cash.toFixed(0)}`);
+      });
+      const csvContent = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `saas_financial_model_12mo.csv`
+        });
+        return;
+      }
+
+      const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+      const url = URL.createObjectURL(blob);
+      const tempLink = document.createElement(`a`);
+      tempLink.href = url;
+      tempLink.download = `saas_financial_model_12mo.csv`;
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      document.body.removeChild(tempLink);
+      URL.revokeObjectURL(url);
+    }
+
+    /* ============================================================
+       HYDRATION & STARTUP
+       ============================================================ */
+    function hydrateAllViews() {
+      const tabArch = document.getElementById(`tab-archetypes`);
+      const tabCases = document.getElementById(`tab-cases`);
+      if (tabArch) tabArch.classList.toggle(`is-active`, appState.founderTab === `archetypes`);
+      if (tabCases) tabCases.classList.toggle(`is-active`, appState.founderTab === `cases`);
+
+      renderFounderExplorer();
+      renderLifecycle();
+      renderIntraSteps();
+      renderOppSpectrum();
+
+      const valEl = document.getElementById(`filter-value`);
+      const useEl = document.getElementById(`filter-usability`);
+      const feaEl = document.getElementById(`filter-feasibility`);
+      const viaEl = document.getElementById(`filter-viability`);
+      if (valEl) valEl.value = appState.filters.value;
+      if (useEl) useEl.value = appState.filters.usability;
+      if (feaEl) feaEl.value = appState.filters.feasibility;
+      if (viaEl) viaEl.value = appState.filters.viability;
+      updateOpportunityScore();
+
+      renderLeanCanvas();
+
+      const fv = document.getElementById(`funnel-visitors`);
+      const fb = document.getElementById(`funnel-budget`);
+      const fl = document.getElementById(`funnel-lead-rate`);
+      const fc = document.getElementById(`funnel-close-rate`);
+      if (fv) fv.value = appState.funnel.visitors;
+      if (fb) fb.value = appState.funnel.budget;
+      if (fl) fl.value = appState.funnel.leadRate;
+      if (fc) fc.value = appState.funnel.closeRate;
+      updateFunnel();
+
+      renderRiskTable();
+      syncFinancialInputsToUI();
+      updateFinancialModel();
+
+      const wrap = document.getElementById(`schedule-table-wrap`);
+      const btn = document.getElementById(`btn-toggle-schedule`);
+      if (wrap && btn) {
+        wrap.style.display = appState.scheduleVisible ? `block` : `none`;
+        btn.textContent = appState.scheduleVisible
+          ? `Hide Tab 2: 12-Month P&L & Cash Flow Table`
+          : `Show Tab 2: 12-Month P&L & Cash Flow Table`;
+      }
+    }
+
+    async function initDossier() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+            if (saved.filters) appState.filters = Object.assign({}, appState.filters, saved.filters);
+            if (saved.funnel) appState.funnel = Object.assign({}, appState.funnel, saved.funnel);
+            if (saved.financial) appState.financial = Object.assign({}, appState.financial, saved.financial);
+            if (saved.leanCanvas) appState.leanCanvas = Object.assign({}, appState.leanCanvas, saved.leanCanvas);
+            if (Array.isArray(saved.risks) && saved.risks.length > 0) appState.risks = saved.risks;
+          }
+        }
+      } catch (err) {
+        /* Fallback cleanly to initial defaults */
+      }
+
+      hydrateAllViews();
+
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      initDossier();
+    });
+  </script>
+</body>
+</html>
