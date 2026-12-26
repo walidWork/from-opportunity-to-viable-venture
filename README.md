@@ -2,7 +2,16 @@
 
 > **Entrepreneurship & Tech Strategy Dossier** — a single-page, self-contained HTML dossier that takes an idea from raw opportunity to a viable, fundable venture.
 
-📄 **[Open the dossier](./From_Opportunity_to_Viable_Venture.html)** — just download it and open in any browser. No build step, no dependencies, works offline.
+## 🔗 Quick Access — روابط الوصول السريع
+
+| 🟢 افتح مباشرة في المتصفح | 🔗 الرابط |
+|---|---|
+| **الدوسير (فتح فوري)** | **https://walidwork.github.io/from-opportunity-to-viable-venture/** |
+| الملف مباشرة | https://walidwork.github.io/from-opportunity-to-viable-venture/From_Opportunity_to_Viable_Venture.html |
+| تنزيل الملف | https://raw.githubusercontent.com/walidWork/from-opportunity-to-viable-venture/main/From_Opportunity_to_Viable_Venture.html |
+| المستودع على GitHub | https://github.com/walidWork/from-opportunity-to-viable-venture |
+
+> 💡 الرابط الأول يفتح الدوسير مباشرة في أي متصفح — لا حاجة لتنزيل أو تثبيت أي شيء.
 
 ---
 
@@ -32,7 +41,7 @@ It is designed as one scrollable, print-friendly page with visual frameworks, ta
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/from-opportunity-to-viable-venture.git
+git clone https://github.com/walidWork/from-opportunity-to-viable-venture.git
 
 # Open the dossier in your browser
 start From_Opportunity_to_Viable_Venture.html   # Windows
@@ -44,6 +53,7 @@ start From_Opportunity_to_Viable_Venture.html   # Windows
 ```
 .
 ├── README.md
+├── index.html                             # Redirect → opens the dossier directly
 └── From_Opportunity_to_Viable_Venture.html   # The complete dossier (single file)
 ```
 
